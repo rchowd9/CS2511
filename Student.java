@@ -1,24 +1,49 @@
-package classFeb20;
 
-public class Student 
-{
-	
+
+public class Student extends Object {
 	private String name;
-	private int age;
-	private double GPA;
-	private int schoolYear;
-	private int idNumber;
-	private String major;
-	private boolean transferStudent;
-	
-	public Student (String name_i, int age_i, double GPA_i, int schoolYear_i, int idN, String major_i, boolean tS)
+	public int id;
+	Student(String name_i, int id)
 	{
-		name = name_i;
-		age = age_i;
-		GPA = GPA_i;
-		schoolYear = schoolYear_i;
-		idNumber = idN;
-		major = major_i;
-		transferStudent = tS;
+		//showing the two ways of doing it with this and without
+		name=name_i;
+		this.id=id;
+		
 	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		if(id>=700000 && id<=700999)
+		{
+			this.id = id;
+		}
+	}
+	
+	@Override 
+	public String toString()
+	{
+		return ("name:"+name+"\n id:"+id);
+	}
+	@Override
+  public boolean equals(Object o)
+  {
+    if(o instanceof Student)
+    {
+      Student s = (Student) o;
+      if(s.getId()==this.getId())
+      {
+        return true;
+      }
+    }
+    return false;
+  }
+	
+	
 }
